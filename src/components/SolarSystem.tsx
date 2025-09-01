@@ -10,7 +10,7 @@ import { SpeedControl } from './SpeedControl';
 import { Title } from './Title';
 import { AsteroidBelt } from './AsteroidBelt';
 import { CameraController } from './CameraController';
-import { OrbitalTrail } from './OrbitalTrail';
+import { DynamicTrail } from './DynamicTrail';
 import { Comet } from './Comet';
 import { DistanceMeasurer } from './DistanceMeasurer';
 import { VisualizationControls } from './VisualizationControls';
@@ -18,14 +18,18 @@ import { TimeControl } from './TimeControl';
 import { planetsData, PlanetData } from '@/data/planetData';
 import { useSimulationSpeed } from '@/hooks/useSimulationSpeed';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export const SolarSystem = () => {
   const [selectedPlanet, setSelectedPlanet] = useState<PlanetData | null>(null);
   const [showTrails, setShowTrails] = useState(true);
   const [showComet, setShowComet] = useState(true);
   const [showDistanceTool, setShowDistanceTool] = useState(false);
+  const [showMoons, setShowMoons] = useState(false);
+  const [showRotationAxis, setShowRotationAxis] = useState(false);
   const speed = useSimulationSpeed(state => state.speed);
   const setSpeed = useSimulationSpeed(state => state.setSpeed);
+  const { language, toggleLanguage } = useLanguage();
 
   // Keyboard shortcuts
   useKeyboardShortcuts({
@@ -33,7 +37,18 @@ export const SolarSystem = () => {
     selectedPlanet,
     setSelectedPlanet,
     speed,
-    setSpeed
+    setSpeed,
+    showTrails,
+    setShowTrails,
+    showComet,
+    setShowComet,
+    showDistanceTool,
+    setShowDistanceTool,
+    showMoons,
+    setShowMoons,
+    showRotationAxis,
+    setShowRotationAxis,
+    toggleLanguage
   });
 
   const handlePlanetClick = (planet: PlanetData) => {
@@ -74,14 +89,18 @@ export const SolarSystem = () => {
             data={planet}
             onClick={handlePlanetClick}
             isSelected={selectedPlanet?.name === planet.name}
+            showMoons={showMoons}
+            showRotationAxis={showRotationAxis}
           />
         ))}
         
-        {/* Orbital Trails */}
+        {/* Motion Trails */}
         {showTrails && planetsData.map((planet) => (
-          <OrbitalTrail
+          <DynamicTrail
             key={`trail-${planet.name}`}
             planet={planet}
+            maxLength={30}
+            fadeTime={2000}
           />
         ))}
         
@@ -127,6 +146,12 @@ export const SolarSystem = () => {
         onToggleComet={setShowComet}
         showDistanceTool={showDistanceTool}
         onToggleDistanceTool={setShowDistanceTool}
+        showMoons={showMoons}
+        onToggleMoons={setShowMoons}
+        showRotationAxis={showRotationAxis}
+        onToggleRotationAxis={setShowRotationAxis}
+        language={language}
+        onToggleLanguage={toggleLanguage}
       />
       
       {/* Info Panel */}
@@ -141,7 +166,8 @@ export const SolarSystem = () => {
       {/* Controls Info */}
       <div className="absolute bottom-4 left-4 text-white/60 text-sm max-w-md">
         <p>Mouse: Drag to rotate | Wheel: Zoom | Click planets for info</p>
-        <p className="mt-1">Keys: ←→ Navigate | Space: Pause | ESC: Overview | H: Help</p>
+        <p className="mt-1">Keys: hjkl/←→ Navigate | Space: Pause | ESC: Overview | ? Help</p>
+        <p className="mt-1">Flags: t-Trails c-Comet d-Distance m-Moons a-Axes i-한국어</p>
       </div>
     </div>
   );

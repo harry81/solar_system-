@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { PlanetData } from '@/data/planetData';
 import * as THREE from 'three';
@@ -27,7 +27,7 @@ export const DynamicTrail = ({ planet, maxLength = 50, fadeTime = 3000 }: Dynami
 
     // Find planet object
     if (!planetRef.current) {
-      planetRef.current = scene.getObjectByName(`planet-${planet.name}`);
+      planetRef.current = scene.getObjectByName(`planet-${planet.name}`) || null;
     }
 
     if (!planetRef.current || !lineRef.current) return;
@@ -83,14 +83,16 @@ export const DynamicTrail = ({ planet, maxLength = 50, fadeTime = 3000 }: Dynami
   });
 
   return (
-    <line ref={lineRef}>
-      <bufferGeometry />
-      <lineBasicMaterial 
-        vertexColors 
-        transparent 
-        opacity={0.8}
-        linewidth={2}
-      />
-    </line>
+    <primitive 
+      object={new THREE.Line(
+        new THREE.BufferGeometry(),
+        new THREE.LineBasicMaterial({ 
+          vertexColors: true,
+          transparent: true, 
+          opacity: 0.8 
+        })
+      )} 
+      ref={lineRef}
+    />
   );
 };

@@ -108,11 +108,46 @@ export const DistanceMeasurer = ({ planets, isActive }: DistanceMeasurerProps) =
   };
 
   const formatDistance = (dist: number) => {
-    // Convert from Three.js units to AU (1 AU ≈ 10 units in our scale)
-    const au = dist / 10;
-    if (au < 0.1) {
-      return `${(dist * 100).toFixed(1)} million km`;
+    // Get real orbital distances for accurate calculation
+    const getRealDistance = (planetName: string): number => {
+      const distances: { [key: string]: number } = {
+        'Mercury': 0.39, // AU from Sun
+        'Venus': 0.72,
+        'Earth': 1.0,
+        'Mars': 1.52,
+        'Jupiter': 5.2,
+        'Saturn': 9.5,
+        'Uranus': 19.2,
+        'Neptune': 30.1
+      };
+      return distances[planetName] || 0;
+    };
+
+    // Calculate real distance if we have planet names
+    if (selectedPlanets.first && selectedPlanets.second) {
+      const dist1 = getRealDistance(selectedPlanets.first.name);
+      const dist2 = getRealDistance(selectedPlanets.second.name);
+      
+      // For planets on same side of sun (minimum distance)
+      const minDistance = Math.abs(dist2 - dist1);
+      // For planets on opposite sides of sun (maximum distance)
+      const maxDistance = dist1 + dist2;
+      
+      // Use current orbital positions to interpolate between min/max
+      // This is a simplified calculation based on visual distance
+      const visualRatio = dist / Math.max(selectedPlanets.first.orbitRadius + selectedPlanets.second.orbitRadius, 1);
+      const realDistance = minDistance + (maxDistance - minDistance) * Math.min(visualRatio, 1);
+      
+      const kmDistance = realDistance * 149.6; // Convert AU to million km
+      
+      if (realDistance < 1) {
+        return `${kmDistance.toFixed(0)} million km (${realDistance.toFixed(3)} AU)`;
+      }
+      return `${realDistance.toFixed(2)} AU (${kmDistance.toFixed(0)} million km)`;
     }
+    
+    // Fallback for other measurements
+    const au = dist / 10;
     return `${au.toFixed(2)} AU`;
   };
 
@@ -128,14 +163,19 @@ export const DistanceMeasurer = ({ planets, isActive }: DistanceMeasurerProps) =
         </line>
       )}
 
-      {/* Distance display */}
+      {/* Distance display - Fixed position */}
       {selectedPlanets.first && selectedPlanets.second && distance > 0 && (
-        <Html position={midPoint.toArray()} center>
-          <div className="bg-green-900/90 text-green-200 px-3 py-2 rounded-lg text-sm font-medium backdrop-blur-sm border border-green-600/30 pointer-events-none">
-            <div className="text-xs text-green-300 mb-1">
-              {selectedPlanets.first.name} ↔ {selectedPlanets.second.name}
+        <Html position={[0, 0, 0]} style={{ position: 'fixed', top: '80px', right: '20px', zIndex: 1000 }}>
+          <div className="bg-green-900/90 text-green-200 px-4 py-3 rounded-lg text-sm font-medium backdrop-blur-sm border border-green-600/30 pointer-events-none min-w-[200px]">
+            <div className="text-xs text-green-300 mb-2 text-center">
+              Distance Measurement
             </div>
-            <div className="text-green-100 font-bold">
+            <div className="text-center mb-2">
+              <span className="text-yellow-300">{selectedPlanets.first.name}</span>
+              <span className="text-green-300 mx-2">↔</span>
+              <span className="text-yellow-300">{selectedPlanets.second.name}</span>
+            </div>
+            <div className="text-green-100 font-bold text-center text-lg">
               {formatDistance(distance)}
             </div>
           </div>

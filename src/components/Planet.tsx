@@ -5,15 +5,18 @@ import { PlanetData } from '@/data/planetData';
 import { ThreeEvent } from '@react-three/fiber';
 import { Moon } from './Moon';
 import { PlanetLabel } from './PlanetLabel';
+import { RotationAxis } from './RotationAxis';
 import * as THREE from 'three';
 
 interface PlanetProps {
   data: PlanetData;
   onClick?: (planet: PlanetData) => void;
   isSelected?: boolean;
+  showMoons?: boolean;
+  showRotationAxis?: boolean;
 }
 
-export const Planet = ({ data, onClick, isSelected }: PlanetProps) => {
+export const Planet = ({ data, onClick, isSelected, showMoons = false, showRotationAxis = false }: PlanetProps) => {
   const groupRef = useOrbitAnimation(
     data.orbitRadius,
     data.orbitSpeed,
@@ -62,12 +65,25 @@ export const Planet = ({ data, onClick, isSelected }: PlanetProps) => {
 
         {/* Planet Label */}
         <PlanetLabel planet={data} />
+        
+        {/* Rotation Axis */}
+        {showRotationAxis && (
+          <RotationAxis
+            planetRadius={data.radius}
+            axialTilt={data.axialTilt}
+            rotationSpeed={data.rotationSpeed}
+          />
+        )}
+        
+        {/* Moons */}
+        {showMoons && data.moons && data.moons.map((moonData) => (
+          <Moon 
+            key={moonData.name}
+            data={moonData}
+            planetPosition={[0, 0, 0]}
+          />
+        ))}
       </group>
-
-      {/* Earth's Moon */}
-      {data.name === 'Earth' && (
-        <Moon parentRef={groupRef} />
-      )}
 
       {/* Orbit line */}
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
