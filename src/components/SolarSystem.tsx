@@ -10,12 +10,20 @@ import { SpeedControl } from './SpeedControl';
 import { Title } from './Title';
 import { AsteroidBelt } from './AsteroidBelt';
 import { CameraController } from './CameraController';
+import { OrbitalTrail } from './OrbitalTrail';
+import { Comet } from './Comet';
+import { DistanceMeasurer } from './DistanceMeasurer';
+import { VisualizationControls } from './VisualizationControls';
+import { TimeControl } from './TimeControl';
 import { planetsData, PlanetData } from '@/data/planetData';
 import { useSimulationSpeed } from '@/hooks/useSimulationSpeed';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 
 export const SolarSystem = () => {
   const [selectedPlanet, setSelectedPlanet] = useState<PlanetData | null>(null);
+  const [showTrails, setShowTrails] = useState(true);
+  const [showComet, setShowComet] = useState(true);
+  const [showDistanceTool, setShowDistanceTool] = useState(false);
   const speed = useSimulationSpeed(state => state.speed);
   const setSpeed = useSimulationSpeed(state => state.setSpeed);
 
@@ -69,6 +77,23 @@ export const SolarSystem = () => {
           />
         ))}
         
+        {/* Orbital Trails */}
+        {showTrails && planetsData.map((planet) => (
+          <OrbitalTrail
+            key={`trail-${planet.name}`}
+            planet={planet}
+          />
+        ))}
+        
+        {/* Comet */}
+        {showComet && <Comet />}
+        
+        {/* Distance Measurer */}
+        <DistanceMeasurer
+          planets={planetsData}
+          isActive={showDistanceTool}
+        />
+        
         {/* Asteroid Belt */}
         <AsteroidBelt />
         
@@ -94,11 +119,24 @@ export const SolarSystem = () => {
       {/* Speed Control */}
       <SpeedControl onSpeedChange={handleSpeedChange} />
       
+      {/* Visualization Controls */}
+      <VisualizationControls
+        showTrails={showTrails}
+        onToggleTrails={setShowTrails}
+        showComet={showComet}
+        onToggleComet={setShowComet}
+        showDistanceTool={showDistanceTool}
+        onToggleDistanceTool={setShowDistanceTool}
+      />
+      
       {/* Info Panel */}
       <InfoPanel 
         selectedPlanet={selectedPlanet} 
         onClose={() => setSelectedPlanet(null)} 
       />
+      
+      {/* Time Control */}
+      <TimeControl />
       
       {/* Controls Info */}
       <div className="absolute bottom-4 left-4 text-white/60 text-sm max-w-md">

@@ -34,7 +34,7 @@ export const useCameraFocus = (selectedPlanet: PlanetData | null) => {
 
     // Smooth camera transition
     const startPosition = camera.position.clone();
-    const startTarget = controls.target.clone();
+    const startTarget = 'target' in controls && controls.target ? (controls.target as THREE.Vector3).clone() : new THREE.Vector3();
     const duration = 2000; // 2 seconds
     const startTime = Date.now();
 
@@ -53,9 +53,13 @@ export const useCameraFocus = (selectedPlanet: PlanetData | null) => {
       
       // Interpolate target (where camera looks)
       const currentTarget = new THREE.Vector3().lerpVectors(startTarget, targetPosition, easedProgress);
-      controls.target.copy(currentTarget);
+      if ('target' in controls && controls.target) {
+        (controls.target as THREE.Vector3).copy(currentTarget);
+      }
       
-      controls.update();
+      if ('update' in controls && typeof controls.update === 'function') {
+        controls.update();
+      }
 
       if (progress < 1) {
         requestAnimationFrame(animate);
@@ -74,7 +78,7 @@ export const useCameraFocus = (selectedPlanet: PlanetData | null) => {
       const overviewTarget = new THREE.Vector3(0, 0, 0);
       
       const startPosition = camera.position.clone();
-      const startTarget = controls.target.clone();
+      const startTarget = 'target' in controls && controls.target ? (controls.target as THREE.Vector3).clone() : new THREE.Vector3();
       const duration = 1500;
       const startTime = Date.now();
 
@@ -85,9 +89,13 @@ export const useCameraFocus = (selectedPlanet: PlanetData | null) => {
 
         camera.position.lerpVectors(startPosition, overviewPosition, easedProgress);
         const currentTarget = new THREE.Vector3().lerpVectors(startTarget, overviewTarget, easedProgress);
-        controls.target.copy(currentTarget);
+        if ('target' in controls && controls.target) {
+          (controls.target as THREE.Vector3).copy(currentTarget);
+        }
         
-        controls.update();
+        if ('update' in controls && typeof controls.update === 'function') {
+          controls.update();
+        }
 
         if (progress < 1) {
           requestAnimationFrame(animate);

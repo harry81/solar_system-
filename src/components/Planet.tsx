@@ -28,7 +28,7 @@ export const Planet = ({ data, onClick, isSelected }: PlanetProps) => {
   return (
     <group>
       {/* Planet and Saturn's rings group */}
-      <group ref={groupRef}>
+      <group ref={groupRef} name={`planet-${data.name}`}>
         {/* Planet mesh */}
         <mesh 
           onClick={handleClick}

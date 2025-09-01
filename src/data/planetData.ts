@@ -1,5 +1,6 @@
 export interface PlanetData {
   name: string;
+  nameKo?: string;
   radius: number;
   orbitRadius: number;
   orbitSpeed: number;
@@ -10,16 +11,27 @@ export interface PlanetData {
   diameter: string;
   dayLength: string;
   yearLength: string;
+  moons?: MoonData[];
+}
+
+export interface MoonData {
+  name: string;
+  nameKo?: string;
+  radius: number;
+  orbitRadius: number;
+  orbitSpeed: number;
+  color: string;
 }
 
 export const planetsData: PlanetData[] = [
   {
     name: "Mercury",
+    nameKo: "수성",
     radius: 0.3,
     orbitRadius: 8,
     orbitSpeed: 4.15,
     rotationSpeed: 0.01,
-    color: "#8C7853",
+    color: "#B8A082",
     description: "The smallest planet and closest to the Sun",
     distanceFromSun: "57.9 million km",
     diameter: "4,879 km",
@@ -28,11 +40,12 @@ export const planetsData: PlanetData[] = [
   },
   {
     name: "Venus",
+    nameKo: "금성",
     radius: 0.45,
     orbitRadius: 11,
     orbitSpeed: 1.62,
     rotationSpeed: -0.004,
-    color: "#FFC649",
+    color: "#FFD700",
     description: "The hottest planet with thick, toxic atmosphere",
     distanceFromSun: "108.2 million km",
     diameter: "12,104 km",
@@ -41,11 +54,12 @@ export const planetsData: PlanetData[] = [
   },
   {
     name: "Earth",
+    nameKo: "지구",
     radius: 0.5,
     orbitRadius: 14,
     orbitSpeed: 1.0,
     rotationSpeed: 0.02,
-    color: "#6B93D6",
+    color: "#87CEEB",
     description: "Our home planet with water and life",
     distanceFromSun: "149.6 million km",
     diameter: "12,756 km",
@@ -54,11 +68,12 @@ export const planetsData: PlanetData[] = [
   },
   {
     name: "Mars",
+    nameKo: "화성",
     radius: 0.35,
     orbitRadius: 18,
     orbitSpeed: 0.53,
     rotationSpeed: 0.018,
-    color: "#CD5C5C",
+    color: "#FF6347",
     description: "The Red Planet with polar ice caps",
     distanceFromSun: "227.9 million km",
     diameter: "6,792 km",
@@ -67,24 +82,60 @@ export const planetsData: PlanetData[] = [
   },
   {
     name: "Jupiter",
+    nameKo: "목성",
     radius: 1.2,
     orbitRadius: 25,
     orbitSpeed: 0.084,
     rotationSpeed: 0.04,
-    color: "#D8CA9D",
+    color: "#FFA500",
     description: "The largest planet with a Great Red Spot",
     distanceFromSun: "778.5 million km",
     diameter: "142,984 km",
     dayLength: "9.9 hours",
-    yearLength: "11.8 Earth years"
+    yearLength: "11.8 Earth years",
+    moons: [
+      {
+        name: "Io",
+        nameKo: "이오",
+        radius: 0.15,
+        orbitRadius: 2.5,
+        orbitSpeed: 2.0,
+        color: "#FFFF99"
+      },
+      {
+        name: "Europa",
+        nameKo: "유로파",
+        radius: 0.12,
+        orbitRadius: 3.2,
+        orbitSpeed: 1.4,
+        color: "#E6E6FA"
+      },
+      {
+        name: "Ganymede",
+        nameKo: "가니메데",
+        radius: 0.2,
+        orbitRadius: 4.0,
+        orbitSpeed: 0.8,
+        color: "#D3D3D3"
+      },
+      {
+        name: "Callisto",
+        nameKo: "칼리스토",
+        radius: 0.18,
+        orbitRadius: 5.5,
+        orbitSpeed: 0.5,
+        color: "#696969"
+      }
+    ]
   },
   {
     name: "Saturn",
+    nameKo: "토성",
     radius: 1.0,
     orbitRadius: 32,
     orbitSpeed: 0.034,
     rotationSpeed: 0.038,
-    color: "#FAD5A5",
+    color: "#FFE4B5",
     description: "Known for its prominent ring system",
     distanceFromSun: "1.432 billion km",
     diameter: "120,536 km",
@@ -93,11 +144,12 @@ export const planetsData: PlanetData[] = [
   },
   {
     name: "Uranus",
+    nameKo: "천왕성",
     radius: 0.8,
     orbitRadius: 40,
     orbitSpeed: 0.012,
     rotationSpeed: -0.03,
-    color: "#4FD0E3",
+    color: "#87CEEB",
     description: "An ice giant that rotates on its side",
     distanceFromSun: "2.867 billion km",
     diameter: "51,118 km",
@@ -106,11 +158,12 @@ export const planetsData: PlanetData[] = [
   },
   {
     name: "Neptune",
+    nameKo: "해왕성",
     radius: 0.75,
     orbitRadius: 48,
     orbitSpeed: 0.006,
     rotationSpeed: 0.032,
-    color: "#4B70DD",
+    color: "#6495ED",
     description: "The windiest planet in our solar system",
     distanceFromSun: "4.515 billion km",
     diameter: "49,528 km",
